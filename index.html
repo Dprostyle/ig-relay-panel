@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src https:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Профили для бота</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c2185b'/%3E%3Cpath d='M8 16l16-7-5 15-4-6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17131a);--soft:light-dark(#f7f1f4,#221c26);--ink:light-dark(#1f1720,#f4edf2);--dim:light-dark(#6f6170,#b3a4b1);--line:light-dark(#e6dbe2,#3a303f);--accent:light-dark(#c2185b,#ff7eb0);--on:light-dark(#fff,#2a0716);--bad:light-dark(#b3261e,#ff9d94);--ok:light-dark(#1b7a45,#7ddba3)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:clamp(24px,5vw,56px) 16px 96px}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:24px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0}
+header p{margin:6px 0 0;color:var(--dim)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input,select{font:inherit;width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[aria-invalid=true]{border-color:var(--bad)}
+.box{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{background:var(--soft);text-align:left;font-weight:600;font-size:14px;color:var(--dim);padding:12px 14px}
+td{padding:14px;border-top:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}
+.n{width:52px;color:var(--dim)}.x{width:68px}.p{width:24%}.f{width:172px}
+td b{display:block;font-weight:600}
+td a{color:var(--accent)}
+small{display:block;font-size:13.5px;color:var(--dim)}
+small.bad{color:var(--bad)}small.good{color:var(--ok)}
+.del{width:44px;padding:0;color:var(--bad);display:grid;place-items:center}
+.empty{padding:40px 20px;text-align:center;color:var(--dim)}
+#add{margin-top:14px;display:inline-flex;align-items:center;gap:10px}
+#add svg{color:var(--accent)}
+#cost{margin-top:28px;padding:20px;border-radius:18px;background:var(--soft)}
+#cost p{margin:0}#cost small{margin-top:8px}
+.bar{height:10px;border-radius:5px;background:var(--line);margin:12px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:calc(100vw - 32px);width:max-content;padding:12px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:500}
+#login{max-width:520px}
+#login form{display:grid;gap:12px;margin-top:16px}
+@media(max-width:760px){
+table,tbody,tr,td{display:block;width:auto}thead{display:none}
+tr{padding:14px 16px;border-top:1px solid var(--line);position:relative}tr:first-child{border:0}
+td{border:0;padding:5px 0}td.n{display:none}
+td.f,td.p,td.l{width:auto}td[data-l]::before{content:attr(data-l);display:block;font-size:13.5px;color:var(--dim)}
+td.x{width:auto}.del{width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<section id="login" hidden>
+  <h1>Профили для бота</h1>
+  <p>Вставьте свою личную ссылку для входа. Браузер запомнит её, и в следующий раз она не понадобится.</p>
+  <form id="loginform"><label for="link">Личная ссылка</label><input id="link" type="password" autocomplete="off" required><button class="main">Войти</button></form>
+</section>
+<section id="app" hidden>
+  <header>
+    <div><h1>Профили Instagram</h1><p>Новые посты и рилсы приходят в Telegram</p></div>
+    <div class="acts"><button id="cancel" hidden>Отмена</button><button id="edit">Изменить</button><button id="save" class="main" hidden>Сохранить</button></div>
+  </header>
+  <div class="box">
+    <table><thead><tr><th class="n">№</th><th class="p">Профиль</th><th>Ссылка</th><th class="f">Проверка постов</th><th class="f">Проверка рилсов</th><th class="x" id="xh" hidden><span hidden>Удалить</span></th></tr></thead><tbody id="rows"></tbody></table>
+    <p class="empty" id="empty" hidden>Профилей пока нет. Добавьте первый, и бот начнёт присылать его новые публикации.</p>
+  </div>
+  <button id="add"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></svg>Добавить профиль</button>
+  <section id="cost" aria-label="Расход Apify"><p id="est"></p><div class="bar"><i id="fill"></i></div><small id="used"></small></section>
+</section>
+<div id="msg" role="status" hidden></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
