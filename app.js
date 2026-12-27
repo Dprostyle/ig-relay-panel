@@ -36,7 +36,7 @@ async function call(method, body) {
 function status(p) {
   if (p.error === "not_found") return ["bad", "Профиль не найден"];
   if (p.error) return ["bad", "Не удалось проверить, бот попробует ещё"];
-  if (!p.checked) return ["", "Ждёт первой проверки"];
+  if (!p.checked) return ["", "Ждёт первой проверки (с 22:00 до 7:30 бот отдыхает)"];
   return ["good", "Проверен " + new Date(p.checked * 1000).toLocaleString("ru", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})];
 }
 
@@ -79,9 +79,10 @@ function render() {
 
 // Apify free-plan prices; assumes 45 publications a month per profile.
 function cost() {
-  const list = draft || state.profiles, month = 30 * 86400, posts = 45;
-  let usd = list.length ? month / Math.min(...list.map(p => p.reel)) * .001 : 0;
-  for (const p of list) usd += month / p.post * .0017 + posts * .0026 * (1 + Math.min(3600, p.reel) / p.reel) + posts * .0017 * (3 + Math.min(21600, 2 * p.post) / p.post);
+  const list = draft || state.profiles, posts = 45, day = 14.5 * 3600;  // No checks from 22:00 to 7:30.
+  const checks = every => 30 * Math.min(86400 / every, day / every + 1);
+  let usd = list.length ? checks(Math.min(...list.map(p => p.reel))) * .001 : 0;
+  for (const p of list) usd += checks(p.post) * .0017 + posts * .0026 * (1 + Math.min(3600, p.reel) / p.reel) + posts * .0017 * (3 + Math.min(21600, 2 * p.post) / p.post);
   const limit = state.limit, over = usd > limit, money = v => "$" + v.toFixed(2);
   $("est").replaceChildren("Примерный расход: ", el("b", {textContent: `${money(usd)} из ${money(limit)} в месяц`}));
   $("fill").style.width = Math.min(100, usd / limit * 100) + "%";
